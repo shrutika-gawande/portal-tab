@@ -1,0 +1,124 @@
+:root {
+  --bg: #0d1117;
+  --ink: #e6edf3;
+  --mute: #8b949e;
+  --a: #39d0ff;
+  --b: #ff7ab8;
+  --line: #222a35;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.4 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+body {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.edge {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.edge.left {
+  left: 0;
+  background: linear-gradient(90deg, var(--a), transparent);
+  box-shadow: 0 0 28px 4px var(--a);
+}
+.edge.right {
+  right: 0;
+  background: linear-gradient(270deg, var(--b), transparent);
+  box-shadow: 0 0 28px 4px var(--b);
+}
+.edge.on {
+  opacity: 0.9;
+}
+.edge.flash {
+  opacity: 1;
+  filter: brightness(1.8);
+}
+.hud {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 230px;
+  max-width: calc(100vw - 80px);
+  padding: 10px 14px;
+  background: rgba(13, 17, 23, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+.hud h1 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 0 0 8px;
+}
+dt {
+  color: var(--mute);
+}
+dd {
+  margin: 0;
+}
+button {
+  font: inherit;
+  width: 100%;
+  padding: 6px 10px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--a);
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover {
+  background: rgba(57, 208, 255, 0.15);
+}
+button:focus-visible {
+  outline: 3px solid var(--a);
+  outline-offset: 2px;
+}
+.tip {
+  margin: 8px 0 0;
+  color: var(--mute);
+  font-size: 0.8rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge {
+    transition: none;
+  }
+}

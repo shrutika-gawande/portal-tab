@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PortalTab: cross-window physics handoff</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="stage" aria-label="Physics stage with a bouncing ball"></canvas>
+    <div id="edgeL" class="edge left" aria-hidden="true"></div>
+    <div id="edgeR" class="edge right" aria-hidden="true"></div>
+
+    <aside class="hud" aria-label="Status">
+      <h1>PortalTab</h1>
+      <dl>
+        <dt>Window</dt>
+        <dd id="hWin">…</dd>
+        <dt>Peers</dt>
+        <dd id="hPeer">searching…</dd>
+        <dt>Portals</dt>
+        <dd id="hPortal">none</dd>
+        <dt>Ball</dt>
+        <dd id="hBall">…</dd>
+      </dl>
+      <button id="spawn" type="button">Reset / spawn ball</button>
+      <p class="tip">
+        Flick the ball with a quick drag. Put two windows side by side.
+      </p>
+    </aside>
+    <script src="script.js"></script>
+  </body>
+</html>
